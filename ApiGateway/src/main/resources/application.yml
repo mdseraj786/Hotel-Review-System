@@ -1,0 +1,76 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false # for add manual configuration we did false
+          lower-case-service-id:  true
+          
+# add oauth2 configuration (OTHER )
+#  security:
+#    oauth2:
+#      resourceserver:
+#        jwt:
+#          issuer-uri: http://localhost:8080/realms/Microservice-auth
+#          jwk-set-uri: http://localhost:8080/realms/Microservice-auth/protocol/openid-connect/certs
+#          
+  security:
+    oauth2:
+#      client:
+#        registration:
+#          keycloak:
+#            client-id: learning-api-gateway
+#            authorization-grant-type: authorization_code
+#            redirect-uri: "http://localhost:8080/login/oauth2/code/keycloak"
+#          
+#        provider:
+#          keycloak:
+#            issuer-uri: http://localhost:8080/realms/learn-micro-auth
+      resource server:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/Microservice-auth
+          
+          #      routes:
+#        - id: user-service
+#          uri: lb://user-service
+#          predicates:
+#            - Path=/users/**
+#
+#        - id: rating-service
+#          uri: lb://rating-service
+#          predicates:
+#            - Path=/ratings/**
+#        - id: hotel-service
+#          uri: lb://hotel-service
+#          predicates:
+#            - Path=/hotels/**,/staffs/**
+          #  here we can also use /** for all url
+
+
+# by default this is called automatically
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+      
+# Actuator in spring boot 
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - "*"
+  info:
+    env:
+      enabled: true
+      
+    
